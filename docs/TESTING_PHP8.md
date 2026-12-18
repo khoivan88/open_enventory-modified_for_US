@@ -1,27 +1,28 @@
-# Trying the PHP 8 version of this fork (beta)
+# Moving to the PHP 8 version of this fork
 
-*Written 2026-10-26.*
+*Written 2026-10-26, updated 2026-12-18.*
 
-> **Status: not tested on a real server yet.** This version merges Felix Rudolphi's
-> releases up to 2026-07-06, ports this fork's own features to PHP 8 and moves the modern UI
-> to Bootstrap 5. It has only been tested on a throw-away test setup (PHP 8.4, MariaDB 10.11,
-> see [upgrade/TEST_RESULTS.md](upgrade/TEST_RESULTS.md)), never on a lab's production
-> server with real data. **Try it on a copy first and keep a backup.**
+> **Status:** merged into `develop` on 2026-11-20 and running on a university lab's production
+> server (PHP 8.4, PHP-FPM, MariaDB) since then. It merges Felix Rudolphi's releases up to
+> 2026-10-29, ports this fork's own features to PHP 8 and moves the modern UI to Bootstrap 5.
+> Test results from the original throw-away setup are in
+> [upgrade/TEST_RESULTS.md](upgrade/TEST_RESULTS.md). **Back up before you upgrade, and try it
+> on a copy first if you can.**
 
-## Why you need this branch to move to PHP 8
+## Why you need the new version to move to PHP 8
 
-The released version of this fork (`develop` / `master`) only runs on PHP 7. On PHP 8,
-at least 36 of its PHP files fail to load (e.g. `READONLY` became a reserved word in PHP 8.1), so
-**updating PHP under an existing install breaks Open Enventory**. PHP 7 gets no more upstream
-fixes, including for the October 2026 PHP2Shell bugs
+Older copies of this fork (anything from before 2026-11-20, and the `master` branch) only run
+on PHP 7. On PHP 8, at least 36 of their PHP files fail to load (e.g. `READONLY` became a
+reserved word in PHP 8.1), so **updating PHP under an existing old install breaks Open
+Enventory**. PHP 7 gets no more upstream fixes, including for the October 2026 PHP2Shell bugs
 ([SECURITY_PHP2SHELL.md](SECURITY_PHP2SHELL.md)). The only exception is an OS vendor that
 still ships patched PHP 7.4 packages (ask your IT).
 
-The PHP 8 version is **only on the branch
-[`claude/eloquent-davinci-l30490`](https://github.com/khoivan88/open_enventory-modified_for_US/tree/claude/eloquent-davinci-l30490)**
-until it is merged. Everything else gives you the old PHP 7 version: a plain `git clone`
-without `-b`, *Code > Download ZIP* on the repository's front page, the old installation
-guides, and `install_open_enventory.sh` (which installs Felix's upstream release, not this fork).
+The PHP 8 version is on the **[`develop`](https://github.com/khoivan88/open_enventory-modified_for_US/tree/develop)**
+branch, the repository's default, so a plain `git clone` or *Code > Download ZIP* on the
+front page gets it. The `master` branch, the old installation guides and
+`install_open_enventory.sh` (which installs Felix's upstream release, not this fork) still
+give you the old version.
 
 ## Requirements
 
@@ -30,6 +31,9 @@ guides, and `install_open_enventory.sh` (which installs Felix's upstream release
   old). PHP 8.2 or newer is recommended (8.1 works but is end of
   life upstream). **Not CentOS 7**: it is end of life and its PHP is 5.4.
 - Apache 2.4 with `mod_php` (or PHP-FPM), MariaDB (tested with 10.11; MySQL not tested).
+- Keep PHP on its latest patch release. The 2026-12-17 releases (8.2.37, 8.3.38, 8.4.29,
+  8.5.14) fix two bugs in `mod_php` (CVE-2026-151113, CVE-2026-150630) plus several others;
+  PHP-FPM setups are not affected by those two.
 - PHP extensions: `mysqli`, `gd`, `mbstring`, and `php-pear` (needed by the supplier
   price/SDS lookups).
 
@@ -62,15 +66,14 @@ On the clone:
    ```bash
    cd /var/www/html
    sudo mv oe oe-php7
-   sudo git clone --branch claude/eloquent-davinci-l30490 --single-branch https://github.com/khoivan88/open_enventory-modified_for_US.git oe
-   git -C oe branch --show-current   # must print claude/eloquent-davinci-l30490
+   sudo git clone --branch develop --single-branch https://github.com/khoivan88/open_enventory-modified_for_US.git oe
+   git -C oe branch --show-current   # must print develop
    ```
-   Without git, download this exact branch as a ZIP (not *Download ZIP* on the front page,
-   which is the old version):
+   Without git, download the `develop` branch as a ZIP:
    ```bash
-   wget https://github.com/khoivan88/open_enventory-modified_for_US/archive/refs/heads/claude/eloquent-davinci-l30490.zip
-   unzip eloquent-davinci-l30490.zip    # creates open_enventory-modified_for_US-claude-eloquent-davinci-l30490/
-   sudo mv open_enventory-modified_for_US-claude-eloquent-davinci-l30490 oe
+   wget https://github.com/khoivan88/open_enventory-modified_for_US/archive/refs/heads/develop.zip
+   unzip develop.zip    # creates open_enventory-modified_for_US-develop/
+   sudo mv open_enventory-modified_for_US-develop oe
    ```
 4. **Copy your local settings** from the old folder if you changed them:
    - `lib_global_settings.php` (`db_server`, `customization`, proxy). Don't copy the whole
@@ -126,12 +129,12 @@ version at it.
 
 ## Fresh test install (no real data)
 
-Same requirements; then get this branch (not `install_open_enventory.sh`, which installs
+Same requirements; then get the `develop` branch (not `install_open_enventory.sh`, which installs
 Felix's upstream release):
 
 ```bash
 cd /var/www/html
-sudo git clone --branch claude/eloquent-davinci-l30490 --single-branch https://github.com/khoivan88/open_enventory-modified_for_US.git oe
+sudo git clone --branch develop --single-branch https://github.com/khoivan88/open_enventory-modified_for_US.git oe
 ```
 
 Copy `INSTALL/99-open_enventory-security.ini` into PHP's `conf.d` folder, restart Apache,

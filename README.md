@@ -66,10 +66,9 @@ For more detail about Open Enventory and why you should use it, you can look at 
 ## Setup
 
 To run this program:
-- **Moving to PHP 8 / trying the new version:** see [docs/TESTING_PHP8.md](docs/TESTING_PHP8.md) (beta, not yet tested on a production server). The released version only runs on PHP 7.
-  It is only on the `claude/eloquent-davinci-l30490` branch until merged, so clone that branch explicitly:
+- **Moving to PHP 8 / upgrading an old install:** see [docs/TESTING_PHP8.md](docs/TESTING_PHP8.md). The PHP 8 version (PHP 8.1 to 8.5) is on the default `develop` branch; copies from before 2026-11-20 and the `master` branch only run on PHP 7.
   ```bash
-  git clone --branch claude/eloquent-davinci-l30490 --single-branch https://github.com/khoivan88/open_enventory-modified_for_US.git oe
+  git clone --branch develop --single-branch https://github.com/khoivan88/open_enventory-modified_for_US.git oe
   ```
 - Consult this [general installation guideline for this project](http://enventory.chemie.uni-kl.de/inventar/INSTALL/INSTALL.html)
 
